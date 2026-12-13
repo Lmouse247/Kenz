@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng chống cháy nổ – Chủ động phòng ngừa, Thoát nạn an toàn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #111827;
+      --bg-slide: #FFFFFF;
+      --bg-warm: #FFF8F5;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --green: #15803D;
+      --green-soft: #F0FDF4;
+      --border: #E5E7EB;
+      --font-sans: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .deck {
+      position: relative;
+      width: min(100vw, 177.78vh);
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+      background: var(--bg-slide);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 4cqw 4.5cqw 4.8cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-slide);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(6%) scale(0.98);
+      transition: opacity 450ms ease, transform 550ms cubic-bezier(.2,.7,.2,1), visibility 0s linear 550ms;
+    }
+
+    .slide.is-warm {
+      background: var(--bg-warm);
+    }
+
+    .slide.is-past {
+      transform: translateX(-6%) scale(0.98);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition: opacity 450ms ease, transform 550ms cubic-bezier(.2,.7,.2,1), visibility 0s;
+      z-index: 2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide {
+        transition: none;
+        transform: none !important;
+      }
+      .slide,
+      .slide * {
+        animation: none !important;
+      }
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      gap: 1.1cqw;
+      border-bottom: 0.25cqw solid var(--red);
+      padding-bottom: 0.9cqw;
+      margin-bottom: 1.6cqw;
+    }
+
+    .slide-title {
+      font-size: 4.1cqw; /* ~52-56px on 1280px */
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 2.5cqw;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .slide-body.is-wide {
+      grid-template-columns: 1.65fr 0.75fr;
+    }
+
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2cqw;
+      min-height: 0;
+    }
+
+    .lead-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05cqw;
+    }
+
+    .lead-list li {
+      font-size: 2.15cqw; /* ~28px on 1280px */
+      line-height: 1.38;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85cqw;
+    }
+
+    .badge-num {
+      flex-shrink: 0;
+      width: 2.6cqw;
+      height: 2.6cqw;
+      border-radius: 50%;
+      background: var(--red);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.6cqw;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.15cqw;
+    }
+
+    .mark-ok {
+      color: var(--green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .mark-no {
+      color: var(--red);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3cqw;
+    }
+
+    .card {
+      background: var(--bg-warm);
+      border: 0.14cqw solid var(--border);
+      border-top: 0.38cqw solid var(--red);
+      border-radius: 0.8cqw;
+      padding: 1.3cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7cqw;
+    }
+
+    .card h3 {
+      font-size: 2.1cqw;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .card ul {
+      list-style: disc;
+      padding-left: 1.5cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55cqw;
+    }
+
+    .card li {
+      font-size: 1.72cqw;
+      line-height: 1.35;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4cqw;
+    }
+
+    .col-box {
+      border-radius: 0.8cqw;
+      padding: 1.2cqw 1.3cqw;
+      border: 0.14cqw solid var(--border);
+    }
+
+    .col-box.ok {
+      background: var(--green-soft);
+      border-color: #BBF7D0;
+    }
+
+    .col-box.no {
+      background: var(--red-soft);
+      border-color: #FECACA;
+    }
+
+    .col-box h3 {
+      font-size: 2.15cqw;
+      font-weight: 800;
+      margin-bottom: 0.8cqw;
+      display: flex;
+      align-items: center;
+      gap: 0.5cqw;
+    }
+
+    .col-box.ok h3 { color: var(--green); }
+    .col-box.no h3 { color: var(--red); }
+
+    .col-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65cqw;
+    }
+
+    .col-box li {
+      font-size: 1.72cqw;
+      line-height: 1.32;
+      display: flex;
+      gap: 0.55cqw;
+      align-items: flex-start;
+    }
+
+    .alert-box {
+      border-radius: 0.75cqw;
+      padding: 1cqw 1.3cqw;
+      font-size: 1.8cqw;
+      line-height: 1.35;
+      border-left: 0.45cqw solid;
+    }
+
+    .alert-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #78350F;
+    }
+
+    .alert-red {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #7F1D1D;
+      font-weight: 600;
+    }
+
+    .note-text {
+      font-size: 1.65cqw;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9cqw;
+    }
+
+    .step-pill {
+      background: var(--bg-warm);
+      border: 0.14cqw solid #FED7AA;
+      border-radius: 0.7cqw;
+      padding: 0.9cqw;
+      font-size: 1.65cqw;
+      line-height: 1.3;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .step-pill strong {
+      display: block;
+      color: var(--red);
+      font-size: 1.85cqw;
+      margin-bottom: 0.25cqw;
+    }
+
+    /* Right column image placeholder */
+    .visual-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1cqw;
+      min-height: 0;
+      align-self: stretch;
+    }
+
+    .slide-img {
+      flex: 1 1 0;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: 1cqw;
+      border: 0.14cqw solid var(--border);
+    }
+
+    .diagram-card {
+      flex: 1;
+      background: var(--bg-warm);
+      border: 0.14cqw solid #FED7AA;
+      border-radius: 1cqw;
+      padding: 1cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Slide 1 & Slide 10 hero styles */
+    .hero-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 3cqw;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .hero-title {
+      font-size: 4.8cqw;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--red);
+      margin-bottom: 1.1cqw;
+    }
+
+    .hero-sub {
+      font-size: 2.5cqw;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 2cqw;
+    }
+
+    .emergency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8cqw;
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 2.3cqw;
+      font-weight: 800;
+      padding: 0.9cqw 1.8cqw;
+      border-radius: 0.8cqw;
+      width: fit-content;
+    }
+
+    .closing-box {
+      background: var(--red);
+      color: #FFFFFF;
+      border-radius: 1cqw;
+      padding: 2.4cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2cqw;
+    }
+
+    .closing-box h2 {
+      font-size: 3.1cqw;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .closing-box p {
+      font-size: 2cqw;
+      line-height: 1.4;
+      color: #FEE2E2;
+    }
+
+    /* Interactive quiz */
+    .quiz-big-q {
+      font-size: 2.6cqw;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .slide.is-active .quiz-big-q {
+      animation: rise 450ms cubic-bezier(.2, .7, .2, 1) 270ms both;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8cqw;
+      margin-top: 1cqw;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 0.9cqw;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75cqw 1.1cqw;
+      text-align: left;
+      font: 600 1.75cqw/1.3 var(--font-sans);
+      color: var(--text-main);
+      background: #FFFFFF;
+      border: 0.15cqw solid var(--border);
+      border-radius: 0.7cqw;
+      cursor: pointer;
+      transition: background 150ms, border-color 150ms;
+    }
+
+    .choice:hover:not(:disabled) { border-color: var(--red); }
+    .choice:focus-visible { outline: 0.2cqw solid var(--red); outline-offset: 0.15cqw; }
+    .choice:disabled { cursor: default; }
+
+    .choice-key {
+      flex-shrink: 0;
+      width: 2.4cqw;
+      height: 2.4cqw;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .choice-mark {
+      margin-left: auto;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .choice.is-correct { background: var(--green-soft); border-color: var(--green); }
+    .choice.is-correct .choice-key { background: var(--green); color: #FFFFFF; }
+    .choice.is-correct .choice-mark { color: var(--green); }
+
+    .choice.is-wrong { background: var(--red-soft); border-color: var(--red); }
+    .choice.is-wrong .choice-key { background: var(--red); color: #FFFFFF; }
+    .choice.is-wrong .choice-mark { color: var(--red); }
+
+    .quiz-explain {
+      margin-top: 1cqw;
+      padding: 1cqw 1.3cqw;
+      font-size: 1.8cqw;
+      line-height: 1.4;
+      background: var(--green-soft);
+      border-left: 0.45cqw solid var(--green);
+      border-radius: 0.6cqw;
+    }
+
+    .quiz-explain[hidden] { display: none; }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.9cqw;
+      border-top: 0.12cqw solid var(--border);
+      font-size: 1.45cqw;
+      font-weight: 600;
+      margin-top: 1cqw;
+    }
+
+    .footer-114 {
+      color: var(--red);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45cqw;
+    }
+
+    .slide-num {
+      color: var(--text-muted);
+    }
+
+    /* Controls bar (screen only) */
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(17, 24, 39, 0.88);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .ctrl-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 999px;
+      background: #374151;
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn:focus-visible {
+      background: var(--red);
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .ctrl-status {
+      color: #F9FAFB;
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    /* Speaker notes panel */
+    .notes-panel {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 92vw);
+      background: rgba(17, 24, 39, 0.95);
+      color: #F9FAFB;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 18px;
+      z-index: 25;
+      font-size: 15px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .notes-panel.is-open {
+      display: block;
+    }
+
+    .notes-panel strong {
+      color: #FCA5A5;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    aside.notes {
+      display: none;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(1.2cqw); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .slide.is-active .slide-header,
+    .slide.is-active .hero-title,
+    .slide.is-active .hero-sub,
+    .slide.is-active .emergency-badge,
+    .slide.is-active .closing-box {
+      animation: rise 500ms cubic-bezier(.2, .7, .2, 1) 100ms both;
+    }
+
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice) {
+      animation: rise 450ms cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice):nth-child(1) { animation-delay: 270ms; }
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice):nth-child(2) { animation-delay: 350ms; }
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice):nth-child(3) { animation-delay: 430ms; }
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice):nth-child(4) { animation-delay: 510ms; }
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice):nth-child(5) { animation-delay: 590ms; }
+    .slide.is-active :is(.lead-list li, .card, .col-box, .step-pill, .alert-box, .choice):nth-child(6) { animation-delay: 670ms; }
+
+    .slide.is-active :is(.slide-img, .diagram-card) {
+      animation: zoomIn 600ms ease-out 300ms both;
+    }
+
+    /* Print to PDF */
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      body {
+        background: #FFFFFF;
+        display: block;
+        overflow: visible;
+      }
+
+      .deck {
+        width: 100%;
+        aspect-ratio: auto;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .slide {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        container-type: inline-size;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .controls,
+      .notes-panel,
+      aside.notes {
+        display: none !important;
+      }
+
+      .slide,
+      .slide * {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="Bài thuyết trình Phòng chống cháy nổ">
+
+    <!-- Slide 1 -->
+    <section class="slide is-warm is-active" data-slide="1" aria-label="Slide 1: Trang bìa">
+      <div class="hero-layout">
+        <div>
+          <h1 class="hero-title">Phòng chống cháy nổ</h1>
+          <p class="hero-sub">Chủ động phòng ngừa – Thoát nạn an toàn</p>
+          <div class="emergency-badge">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Gọi cứu hỏa: 114</span>
+          </div>
+          <p class="note-text" style="margin-top: 1.5cqw;">Dành cho cộng đồng, gia đình, học sinh và nơi làm việc</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-1.jpg" alt="Tòa nhà có biển lối thoát hiểm màu xanh và bình chữa cháy treo tường">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">1 / 15</span>
+      </footer>
+      <aside class="notes">
+        Chào mừng mọi người đến với buổi chia sẻ về kỹ năng phòng chống cháy nổ. Hỏa hoạn có thể xảy ra bất ngờ ở nhà, trường học hay nơi làm việc. Mục tiêu hôm nay là biết cách phòng ngừa từ sớm và thoát nạn an toàn khi có sự cố.
+      </aside>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-slide="2" aria-label="Slide 2: Cháy nổ là gì?">
+      <header class="slide-header">
+        <h2 class="slide-title">Cháy nổ là gì và vì sao nguy hiểm?</h2>
+      </header>
+      <div class="slide-body">
+        <div class="content-col">
+          <ul class="lead-list">
+            <li>
+              <span class="badge-num" aria-hidden="true">1</span>
+              <span><strong>Cháy</strong> cần đủ 3 yếu tố: Chất cháy + Nguồn nhiệt + Ô-xy.</span>
+            </li>
+            <li>
+              <span class="badge-num" aria-hidden="true">2</span>
+              <span><strong>Nổ</strong> là cháy hoặc giải phóng năng lượng cực nhanh, làm áp suất tăng đột ngột (gas, bình áp lực).</span>
+            </li>
+          </ul>
+          <div class="alert-box alert-red">
+            <strong>Vì sao rất nguy hiểm?</strong><br>
+            • Khói độc là nguyên nhân gây tử vong hàng đầu.<br>
+            • Lửa lan rất nhanh, chỉ trong vài phút.<br>
+            • Mất điện, tối tăm khiến người ở trong dễ hoảng loạn.
+          </div>
+        </div>
+        <div class="visual-col">
+          <div class="diagram-card">
+            <svg viewBox="0 0 260 185" width="100%" aria-label="Sơ đồ tam giác cháy gồm Chất cháy, Nguồn nhiệt và Ô-xy">
+              <polygon points="130,18 30,162 230,162" fill="#FEF2F2" stroke="#B91C1C" stroke-width="4" stroke-linejoin="round"/>
+              <text x="130" y="108" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="16" font-weight="800" fill="#B91C1C">TAM GIÁC</text>
+              <text x="130" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="16" font-weight="800" fill="#B91C1C">CHÁY</text>
+              <rect x="78" y="4" width="104" height="24" rx="6" fill="#B91C1C"/>
+              <text x="130" y="21" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Nguồn nhiệt</text>
+              <rect x="6" y="152" width="94" height="24" rx="6" fill="#B45309"/>
+              <text x="53" y="169" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Chất cháy</text>
+              <rect x="166" y="152" width="88" height="24" rx="6" fill="#15803D"/>
+              <text x="210" y="169" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Ô-xy</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">2 / 15</span>
+      </footer>
+      <aside class="notes">
+        Để một đám cháy xảy ra phải có đủ ba yếu tố: chất cháy, nguồn nhiệt và ô-xy. Tách được một yếu tố ra thì lửa sẽ tắt. Trong thực tế, điều đáng sợ nhất của hỏa hoạn không chỉ là ngọn lửa mà là khói độc lan nhanh làm mất tầm nhìn và gây ngạt chỉ trong vài phút.
+      </aside>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-slide="3" aria-label="Slide 3: Nguyên nhân thường gặp">
+      <header class="slide-header">
+        <h2 class="slide-title">Nguyên nhân cháy nổ thường gặp</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <div class="card-grid-3">
+            <article class="card">
+              <h3>Tại nhà</h3>
+              <ul>
+                <li>Bếp đun không người trông.</li>
+                <li>Rò rỉ khí gas.</li>
+                <li>Sạc thiết bị điện qua đêm.</li>
+                <li>Thắp hương, đốt nến bất cẩn.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Trường học</h3>
+              <ul>
+                <li>Ổ cắm điện quá tải.</li>
+                <li>Thiết bị điện cũ, hở dây.</li>
+                <li>Hóa chất phòng thí nghiệm bảo quản sai.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Nơi làm việc</h3>
+              <ul>
+                <li>Dây điện hỏng, đấu nối tạm.</li>
+                <li>Chất dễ cháy để gần nguồn nhiệt.</li>
+                <li>Hút thuốc sai quy định.</li>
+                <li>Sạc xe điện sai nơi, sai cách.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-3.jpg" alt="Ổ cắm nối dài cắm quá nhiều phích điện gây quá tải">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">3 / 15</span>
+      </footer>
+      <aside class="notes">
+        Phần lớn các vụ cháy bắt nguồn từ những thói quen hằng ngày như quên tắt bếp, cắm quá nhiều thiết bị công suất lớn vào một ổ điện hay sạc xe điện, điện thoại qua đêm không giám sát. Nhận diện đúng rủi ro ở từng môi trường giúp chúng ta ngăn chặn sự cố ngay từ đầu.
+      </aside>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide is-warm" data-slide="4" aria-label="Slide 4: Phòng ngừa hằng ngày">
+      <header class="slide-header">
+        <h2 class="slide-title">Phòng ngừa trong sinh hoạt hằng ngày</h2>
+      </header>
+      <div class="slide-body">
+        <div class="content-col">
+          <ul class="lead-list">
+            <li><span class="mark-ok" aria-label="Nên">✓</span><span>Rút sạc khi đầy; không cắm nhiều thiết bị vào một ổ.</span></li>
+            <li><span class="mark-ok" aria-label="Nên">✓</span><span>Tắt bếp, khóa van gas trước khi rời đi hoặc đi ngủ.</span></li>
+            <li><span class="mark-ok" aria-label="Nên">✓</span><span>Không để giấy, xăng dầu, vật dễ cháy gần nguồn nhiệt.</span></li>
+            <li><span class="mark-ok" aria-label="Nên">✓</span><span>Giữ hành lang, cầu thang thông thoáng; không khóa cửa thoát hiểm.</span></li>
+            <li><span class="mark-ok" aria-label="Nên">✓</span><span>Ghi nhớ vị trí bình chữa cháy và lối thoát nạn gần nhất.</span></li>
+            <li><span class="mark-ok" aria-label="Nên">✓</span><span>Lắp đặt và kiểm tra định kỳ thiết bị báo khói, báo cháy.</span></li>
+          </ul>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-4.jpg" alt="Gia đình cùng kiểm tra thiết bị báo khói trên trần nhà">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">4 / 15</span>
+      </footer>
+      <aside class="notes">
+        Phòng ngừa luôn đơn giản và ít tốn kém nhất. Mỗi gia đình hoặc đơn vị nên giữ lối thoát nạn hoàn toàn thông thoáng, không chất đồ đạc ở cầu thang bộ, và tập thói quen kiểm tra bếp, gas, thiết bị điện trước khi ra ngoài.
+      </aside>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-slide="5" aria-label="Slide 5: Khi phát hiện cháy">
+      <header class="slide-header">
+        <h2 class="slide-title">Cách xử lý khi phát hiện cháy</h2>
+      </header>
+      <div class="slide-body">
+        <div class="content-col">
+          <ul class="lead-list">
+            <li>
+              <span class="badge-num">1</span>
+              <span>Hô to <strong>"Cháy!"</strong> và nhấn ngay chuông báo cháy.</span>
+            </li>
+            <li>
+              <span class="badge-num">2</span>
+              <span>Rời khỏi khu vực nguy hiểm theo lối thoát gần nhất.</span>
+            </li>
+            <li>
+              <span class="badge-num">3</span>
+              <span><strong>Gọi 114</strong> từ nơi an toàn: nói rõ địa chỉ, vật đang cháy, có người mắc kẹt không.</span>
+            </li>
+            <li>
+              <span class="badge-num">4</span>
+              <span>Tuân thủ hướng dẫn của lực lượng PCCC và cơ quan chức năng địa phương.</span>
+            </li>
+          </ul>
+          <p class="note-text"><strong>Lưu ý:</strong> Chỉ ngắt cầu dao điện nếu vị trí cầu dao an toàn, không có lửa hay khói dày.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-5.jpg" alt="Người nhấn nút chuông báo cháy màu đỏ trên tường">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">5 / 15</span>
+      </footer>
+      <aside class="notes">
+        Khi phát hiện cháy, việc đầu tiên là báo động để mọi người xung quanh kịp thoát nạn. Hãy thoát ra nơi an toàn rồi mới gọi 114, cung cấp thông tin ngắn gọn, chính xác để lực lượng cứu hỏa tiếp cận nhanh nhất.
+      </aside>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide is-warm" data-slide="6" aria-label="Slide 6: Thoát nạn Nên và Tránh">
+      <header class="slide-header">
+        <h2 class="slide-title">Thoát nạn an toàn: Nên và Tránh</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <div class="two-cols">
+            <div class="col-box ok">
+              <h3><span aria-hidden="true">✓</span> Nên làm</h3>
+              <ul>
+                <li><span class="mark-ok">✓</span><span>Cúi thấp, bò sát sàn khi có khói.</span></li>
+                <li><span class="mark-ok">✓</span><span>Che mũi miệng bằng khăn (ướt nếu có).</span></li>
+                <li><span class="mark-ok">✓</span><span>Sờ cửa bằng mu bàn tay; nếu nóng, tìm lối khác.</span></li>
+                <li><span class="mark-ok">✓</span><span>Đóng cửa sau lưng để làm chậm lửa.</span></li>
+                <li><span class="mark-ok">✓</span><span>Tập trung tại điểm an toàn, điểm danh.</span></li>
+              </ul>
+            </div>
+            <div class="col-box no">
+              <h3><span aria-hidden="true">✗</span> Cần tránh</h3>
+              <ul>
+                <li><span class="mark-no">✗</span><span>Dùng thang máy.</span></li>
+                <li><span class="mark-no">✗</span><span>Quay lại lấy tài sản, đồ đạc.</span></li>
+                <li><span class="mark-no">✗</span><span>Trốn vào tủ hoặc gầm giường.</span></li>
+                <li><span class="mark-no">✗</span><span>Mở cửa khi thấy tay nắm hoặc cánh cửa nóng.</span></li>
+                <li><span class="mark-no">✗</span><span>Chen lấn, xô đẩy khi di chuyển.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-6.jpg" alt="Biển chỉ dẫn Lối thoát và người cúi thấp di chuyển tránh khói">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">6 / 15</span>
+      </footer>
+      <aside class="notes">
+        Khói nóng luôn bay lên cao nên sát mặt sàn là nơi còn không khí sạch nhất để thở và quan sát. Tuyệt đối không dùng thang máy vì dễ mất điện gây kẹt, và không trốn vào góc khuất vì lực lượng cứu hộ sẽ rất khó tìm thấy bạn.
+      </aside>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-slide="7" aria-label="Slide 7: Nếu bị mắc kẹt">
+      <header class="slide-header">
+        <h2 class="slide-title">Nếu bị mắc kẹt bên trong</h2>
+      </header>
+      <div class="slide-body">
+        <div class="content-col">
+          <ul class="lead-list">
+            <li><span class="mark-ok">✓</span><span>Vào phòng có cửa sổ hoặc ban công, đóng chặt cửa phòng.</span></li>
+            <li><span class="mark-ok">✓</span><span>Chèn khăn, vải (ướt nếu có) vào khe cửa để ngăn khói.</span></li>
+            <li><span class="mark-ok">✓</span><span>Gọi 114, báo rõ vị trí đang đứng (tầng, số phòng).</span></li>
+            <li><span class="mark-ok">✓</span><span>Ra hiệu ở cửa sổ bằng đèn pin hoặc vải sáng màu.</span></li>
+            <li><span class="mark-no">✗</span><span>Không tự ý nhảy từ trên cao xuống.</span></li>
+          </ul>
+          <div class="alert-box alert-amber">
+            <strong>Nếu quần áo bắt lửa:</strong> Dừng lại – Nằm xuống – Lăn tròn (hai tay che mặt).
+          </div>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-7.jpg" alt="Người đứng bên cửa sổ vẫy khăn sáng màu để ra hiệu cứu hộ">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">7 / 15</span>
+      </footer>
+      <aside class="notes">
+        Nếu lối thoát bị lửa và khói chặn kín, hãy bình tĩnh tìm phòng có cửa sổ hướng ra ngoài, ngăn khói lọt vào và gọi 114 báo chính xác vị trí. Việc ra hiệu giúp lực lượng cứu hỏa xác định đúng nơi bạn đang ở.
+      </aside>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide is-warm" data-slide="8" aria-label="Slide 8: Bình chữa cháy">
+      <header class="slide-header">
+        <h2 class="slide-title">Dùng bình chữa cháy – chỉ khi an toàn</h2>
+      </header>
+      <div class="slide-body">
+        <div class="content-col">
+          <div class="alert-box alert-amber">
+            <strong>Chỉ dùng khi đủ điều kiện:</strong> Đám cháy nhỏ, mới bùng phát • Đã báo động và gọi 114 • Lối thoát ở ngay sau lưng • Khói chưa dày.
+          </div>
+          <div class="steps-row">
+            <div class="step-pill"><strong>1. Kéo</strong>Rút chốt an toàn</div>
+            <div class="step-pill"><strong>2. Hướng</strong>Chĩa vòi vào gốc lửa</div>
+            <div class="step-pill"><strong>3. Bóp</strong>Bóp chặt van xả</div>
+            <div class="step-pill"><strong>4. Quét</strong>Quét ngang qua lại</div>
+          </div>
+          <div class="alert-box alert-red">
+            Lửa không giảm sau vài giây hoặc lan rộng → dừng lại và rời đi ngay.
+          </div>
+          <p class="note-text">
+            <strong class="mark-no">✗</strong> Không tạt nước vào đám cháy điện hoặc xăng dầu. Chảo dầu đang cháy: tắt bếp, đậy nắp kín.<br>
+            Hãy tham gia tập huấn thực hành cùng lực lượng PCCC tại địa phương.
+          </p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-8.jpg" alt="Minh họa sử dụng bình chữa cháy dạng bột">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">8 / 15</span>
+      </footer>
+      <aside class="notes">
+        Bình chữa cháy chỉ dùng cho đám cháy nhỏ lúc mới phát sinh và phải chắc chắn bạn có lối lui an toàn ở phía sau. Nếu phun vài giây mà lửa không tắt hoặc khói bắt đầu dày lên, phải bỏ bình và thoát nạn ngay lập tức.
+      </aside>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-slide="9" aria-label="Slide 9: Câu hỏi 1">
+      <header class="slide-header">
+        <h2 class="slide-title">Tình huống 1</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <p class="quiz-big-q">Về nhà, bạn ngửi thấy mùi gas nồng nặc. Bạn làm gì?</p>
+          <div class="choices" data-answer="B" role="group" aria-label="Các phương án trả lời">
+            <button type="button" class="choice" data-key="A"><span class="choice-key">A</span><span>Bật đèn để tìm chỗ rò rỉ</span></button>
+            <button type="button" class="choice" data-key="B"><span class="choice-key">B</span><span>Không bật/tắt điện, mở cửa, khóa van gas nếu an toàn, ra ngoài gọi hỗ trợ</span></button>
+            <button type="button" class="choice" data-key="C"><span class="choice-key">C</span><span>Bật quạt điện cho khí gas bay đi</span></button>
+            <button type="button" class="choice" data-key="D"><span class="choice-key">D</span><span>Đánh lửa thử bếp xem còn gas không</span></button>
+          </div>
+          <p class="quiz-explain" hidden><strong>Đáp án B.</strong> Tia lửa từ công tắc, quạt hay bếp có thể gây nổ. Mở cửa cho thoáng, khóa van nếu an toàn, ra ngoài rồi gọi hỗ trợ.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-9.jpg" alt="Nhóm người học giơ tay tham gia trả lời câu hỏi">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">9 / 15</span>
+      </footer>
+      <aside class="notes">Cho người nghe chọn A, B, C hoặc D trước khi bấm. Hỏi người nghe trước khi mở đáp án. Nhấn mạnh: tia lửa từ công tắc điện có thể gây nổ.</aside>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide is-warm" data-slide="10" aria-label="Slide 10: Câu hỏi 2">
+      <header class="slide-header">
+        <h2 class="slide-title">Tình huống 2</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <p class="quiz-big-q">Chuông báo cháy kêu, hành lang đầy khói. Bạn làm gì?</p>
+          <div class="choices" data-answer="D" role="group" aria-label="Các phương án trả lời">
+            <button type="button" class="choice" data-key="A"><span class="choice-key">A</span><span>Đi thang máy cho nhanh</span></button>
+            <button type="button" class="choice" data-key="B"><span class="choice-key">B</span><span>Đứng thẳng chạy thật nhanh qua khói</span></button>
+            <button type="button" class="choice" data-key="C"><span class="choice-key">C</span><span>Quay lại phòng lấy đồ quý giá</span></button>
+            <button type="button" class="choice" data-key="D"><span class="choice-key">D</span><span>Cúi thấp, che mũi miệng, đi cầu thang bộ hoặc lối thoát khác</span></button>
+          </div>
+          <p class="quiz-explain" hidden><strong>Đáp án D.</strong> Cúi thấp, che mũi miệng bằng khăn, đi cầu thang bộ hoặc lối thoát khác; tuyệt đối không dùng thang máy.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-9.jpg" alt="Nhóm người học giơ tay tham gia trả lời câu hỏi">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">10 / 15</span>
+      </footer>
+      <aside class="notes">Cho người nghe chọn A, B, C hoặc D trước khi bấm. Cho người nghe thảo luận nhanh. Nhắc lại: khói bay lên cao, sát sàn còn không khí để thở.</aside>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class="slide" data-slide="11" aria-label="Slide 11: Câu hỏi 3">
+      <header class="slide-header">
+        <h2 class="slide-title">Câu hỏi nhanh 1</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <p class="quiz-big-q">Số điện thoại gọi cứu hỏa khẩn cấp là số nào?</p>
+          <div class="choices" data-answer="C" role="group" aria-label="Các phương án trả lời">
+            <button type="button" class="choice" data-key="A"><span class="choice-key">A</span><span>113</span></button>
+            <button type="button" class="choice" data-key="B"><span class="choice-key">B</span><span>115</span></button>
+            <button type="button" class="choice" data-key="C"><span class="choice-key">C</span><span>114</span></button>
+            <button type="button" class="choice" data-key="D"><span class="choice-key">D</span><span>117</span></button>
+          </div>
+          <p class="quiz-explain" hidden><strong>Đáp án C.</strong> 114 là số cứu hỏa, cứu nạn cứu hộ. 113 là công an, 115 là cấp cứu y tế.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-9.jpg" alt="Nhóm người học giơ tay tham gia trả lời câu hỏi">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">11 / 15</span>
+      </footer>
+      <aside class="notes">Cho người nghe chọn A, B, C hoặc D trước khi bấm. Câu hỏi dễ để khởi động; yêu cầu cả lớp đồng thanh trả lời.</aside>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class="slide is-warm" data-slide="12" aria-label="Slide 12: Câu hỏi 4">
+      <header class="slide-header">
+        <h2 class="slide-title">Câu hỏi nhanh 2</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <p class="quiz-big-q">Ba yếu tố tạo nên sự cháy là gì?</p>
+          <div class="choices" data-answer="A" role="group" aria-label="Các phương án trả lời">
+            <button type="button" class="choice" data-key="A"><span class="choice-key">A</span><span>Chất cháy, nguồn nhiệt, ô-xy</span></button>
+            <button type="button" class="choice" data-key="B"><span class="choice-key">B</span><span>Nước, khói, gió</span></button>
+            <button type="button" class="choice" data-key="C"><span class="choice-key">C</span><span>Điện, gas, xăng</span></button>
+            <button type="button" class="choice" data-key="D"><span class="choice-key">D</span><span>Khói, lửa, tro</span></button>
+          </div>
+          <p class="quiz-explain" hidden><strong>Đáp án A.</strong> Thiếu một trong ba yếu tố, đám cháy sẽ tắt (tam giác cháy, slide 2).</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-9.jpg" alt="Nhóm người học giơ tay tham gia trả lời câu hỏi">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">12 / 15</span>
+      </footer>
+      <aside class="notes">Cho người nghe chọn A, B, C hoặc D trước khi bấm. Liên hệ lại sơ đồ tam giác cháy ở slide 2.</aside>
+    </section>
+
+    <!-- Slide 13 -->
+    <section class="slide" data-slide="13" aria-label="Slide 13: Câu hỏi 5">
+      <header class="slide-header">
+        <h2 class="slide-title">Câu hỏi nhanh 3</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <p class="quiz-big-q">Nêu 4 bước sử dụng bình chữa cháy.</p>
+          <div class="choices" data-answer="B" role="group" aria-label="Các phương án trả lời">
+            <button type="button" class="choice" data-key="A"><span class="choice-key">A</span><span>Bóp cò – Kéo chốt – Quét – Hướng vòi</span></button>
+            <button type="button" class="choice" data-key="B"><span class="choice-key">B</span><span>Kéo chốt – Hướng vòi vào gốc lửa – Bóp cò – Quét qua lại</span></button>
+            <button type="button" class="choice" data-key="C"><span class="choice-key">C</span><span>Hướng vòi lên đỉnh ngọn lửa – Bóp cò – Giữ yên</span></button>
+            <button type="button" class="choice" data-key="D"><span class="choice-key">D</span><span>Lắc bình – Bóp cò – Kéo chốt – Hướng vòi</span></button>
+          </div>
+          <p class="quiz-explain" hidden><strong>Đáp án B.</strong> Kéo chốt – Hướng vòi vào gốc lửa – Bóp cò – Quét qua lại. Chỉ dùng khi đám cháy nhỏ và an toàn.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-9.jpg" alt="Nhóm người học giơ tay tham gia trả lời câu hỏi">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">13 / 15</span>
+      </footer>
+      <aside class="notes">Cho người nghe chọn A, B, C hoặc D trước khi bấm. Nhắc lại điều kiện an toàn trước khi dùng bình.</aside>
+    </section>
+
+    <!-- Slide 14 -->
+    <section class="slide is-warm" data-slide="14" aria-label="Slide 14: Câu hỏi 6">
+      <header class="slide-header">
+        <h2 class="slide-title">Câu hỏi nhanh 4</h2>
+      </header>
+      <div class="slide-body is-wide">
+        <div class="content-col">
+          <p class="quiz-big-q">Vì sao không dùng thang máy khi có cháy?</p>
+          <div class="choices" data-answer="C" role="group" aria-label="Các phương án trả lời">
+            <button type="button" class="choice" data-key="A"><span class="choice-key">A</span><span>Thang máy chỉ dành cho người lớn tuổi</span></button>
+            <button type="button" class="choice" data-key="B"><span class="choice-key">B</span><span>Thang máy chạy chậm hơn cầu thang bộ</span></button>
+            <button type="button" class="choice" data-key="C"><span class="choice-key">C</span><span>Dễ mất điện gây kẹt, buồng thang có thể hút khói độc</span></button>
+            <button type="button" class="choice" data-key="D"><span class="choice-key">D</span><span>Thang máy luôn bị khóa khi có cháy</span></button>
+          </div>
+          <p class="quiz-explain" hidden><strong>Đáp án C.</strong> Dễ mất điện gây kẹt, và buồng thang máy có thể hút khói độc.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-9.jpg" alt="Nhóm người học giơ tay tham gia trả lời câu hỏi">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">14 / 15</span>
+      </footer>
+      <aside class="notes">Cho người nghe chọn A, B, C hoặc D trước khi bấm. Câu hỏi cuối; chuyển sang thông điệp kết.</aside>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide" data-slide="15" aria-label="Slide 15: Thông điệp kết thúc">
+      <div class="hero-layout">
+        <div class="closing-box">
+          <h2>Phòng cháy hơn chữa cháy.<br>Có cháy: Báo động – Thoát ra – Gọi 114.</h2>
+          <p>Tính mạng quan trọng hơn tài sản.<br>Luôn làm theo hướng dẫn của lực lượng cứu hỏa và cơ quan chức năng.</p>
+        </div>
+        <div class="visual-col">
+          <img class="slide-img" src="images/slide-15.jpg" alt="Gia đình hoặc lớp học tập trung an toàn tại điểm tập kết bên ngoài">
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span class="footer-114">Khẩn cấp: 114</span>
+        <span class="slide-num">15 / 15</span>
+      </footer>
+      <aside class="notes">
+        Xin cảm ơn mọi người đã lắng nghe. Hãy luôn chủ động kiểm tra an toàn điện, gas hằng ngày và chia sẻ quy tắc "Báo động – Thoát ra – Gọi 114" cho người thân để bảo vệ an toàn cho cả cộng đồng.
+      </aside>
+    </section>
+
+  </main>
+
+  <div class="notes-panel" id="notesPanel" role="region" aria-label="Ghi chú người thuyết trình">
+    <strong>Ghi chú thuyết trình (Phím N để đóng)</strong>
+    <div id="notesText"></div>
+  </div>
+
+  <nav class="controls" aria-label="Điều khiển slide">
+    <button class="ctrl-btn" id="prevBtn" type="button" aria-label="Slide trước">← Trước</button>
+    <span class="ctrl-status" id="statusLabel">1 / 15</span>
+    <button class="ctrl-btn" id="nextBtn" type="button" aria-label="Slide tiếp theo">Sau →</button>
+    <button class="ctrl-btn" id="notesBtn" type="button" aria-label="Bật hoặc tắt ghi chú thuyết trình" aria-pressed="false">Ghi chú (N)</button>
+  </nav>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const notesBtn = document.getElementById('notesBtn');
+      const statusLabel = document.getElementById('statusLabel');
+      const notesPanel = document.getElementById('notesPanel');
+      const notesText = document.getElementById('notesText');
+
+      let current = 0;
+
+      function parseHash() {
+        const num = parseInt(window.location.hash.replace('#', ''), 10);
+        if (!Number.isNaN(num) && num >= 1 && num <= total) {
+          return num - 1;
+        }
+        return 0;
+      }
+
+      function render(index, updateHash = true) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === current);
+          slide.classList.toggle('is-past', i < current);
+          slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        });
+        statusLabel.textContent = (current + 1) + ' / ' + total;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+
+        const noteEl = slides[current].querySelector('aside.notes');
+        notesText.textContent = noteEl ? noteEl.textContent.trim() : '';
+
+        if (updateHash) {
+          history.replaceState(null, '', '#' + (current + 1));
+        }
+      }
+
+      function toggleNotes() {
+        const open = notesPanel.classList.toggle('is-open');
+        notesBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+      }
+
+      prevBtn.addEventListener('click', () => render(current - 1));
+      nextBtn.addEventListener('click', () => render(current + 1));
+      notesBtn.addEventListener('click', toggleNotes);
+
+      window.addEventListener('hashchange', () => render(parseHash(), false));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          render(current + 1);
+        } else if (e.key === ' ') {
+          // Do not hijack Space when focused on a button or summary element
+          if (e.target && ['BUTTON', 'SUMMARY'].includes(e.target.tagName)) return;
+          e.preventDefault();
+          render(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          render(current - 1);
+        } else if (e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        }
+      });
+
+      document.querySelectorAll('.choices').forEach((group) => {
+        const answer = group.dataset.answer;
+        const explain = group.parentElement.querySelector('.quiz-explain');
+        group.addEventListener('click', (e) => {
+          const picked = e.target.closest('.choice');
+          if (!picked || picked.disabled) return;
+          group.querySelectorAll('.choice').forEach((b) => {
+            b.disabled = true;
+            if (b.dataset.key === answer) {
+              b.classList.add('is-correct');
+              b.insertAdjacentHTML('beforeend', '<span class="choice-mark">✓ Đúng</span>');
+            } else if (b === picked) {
+              b.classList.add('is-wrong');
+              b.insertAdjacentHTML('beforeend', '<span class="choice-mark">✗ Sai</span>');
+            }
+          });
+          if (explain) explain.hidden = false;
+        });
+      });
+
+      render(parseHash(), false);
+    })();
+  </script>
+</body>
+</html>
